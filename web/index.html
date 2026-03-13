@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OfferSeeker Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OfferSeeker Monitor</p>
+        <h1>AI 课题组招募追踪台</h1>
+        <p class="hero-text">每天自动更新，区分今日新增和历史线索，支持搜索、分类和详情查看。</p>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-kicker">任务状态</div>
+        <div class="status-line">
+          <span id="refresh-state" class="status-pill">空闲</span>
+          <button id="refresh-button" class="refresh-button" type="button">立即刷新</button>
+        </div>
+        <p id="refresh-meta" class="muted">等待加载状态…</p>
+        <p id="next-run" class="muted">下一次定时任务：-</p>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="toolbar-main">
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="search-input" type="search" placeholder="老师、学校、方向、联系方式、关键词">
+        </label>
+        <label class="field-box">
+          <span>老师</span>
+          <input id="teacher-input" type="search" placeholder="按老师名筛选">
+        </label>
+      </div>
+      <div class="toolbar-secondary">
+        <div class="tabs" id="view-tabs">
+          <button type="button" data-view="today" class="tab active">今日新增</button>
+          <button type="button" data-view="history" class="tab">历史消息</button>
+          <button type="button" data-view="all" class="tab">全部消息</button>
+        </div>
+        <label class="field-box">
+          <span>平台</span>
+          <select id="platform-select">
+            <option value="">全部平台</option>
+          </select>
+        </label>
+        <label class="field-box">
+          <span>学校</span>
+          <select id="school-select">
+            <option value="">全部学校</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="summary-grid" id="summary-grid">
+      <article class="summary-card">
+        <div class="summary-label">总线索</div>
+        <div class="summary-value" id="summary-total">-</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">今日新增</div>
+        <div class="summary-value" id="summary-today">-</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">历史沉淀</div>
+        <div class="summary-value" id="summary-history">-</div>
+      </article>
+      <article class="summary-card accent">
+        <div class="summary-label">已覆盖学校</div>
+        <div class="summary-value" id="summary-schools">-</div>
+      </article>
+    </section>
+
+    <section class="category-strip">
+      <div class="category-box">
+        <div class="category-head">
+          <h2>学校分类</h2>
+          <button id="clear-school" class="ghost-button" type="button">清空</button>
+        </div>
+        <div id="school-chips" class="chip-list"></div>
+      </div>
+      <div class="category-box">
+        <div class="category-head">
+          <h2>平台分类</h2>
+        </div>
+        <div id="platform-chips" class="chip-list"></div>
+      </div>
+    </section>
+
+    <section class="results-panel">
+      <div class="results-head">
+        <div>
+          <p class="eyebrow">消息列表</p>
+          <h2 id="results-title">今日新增</h2>
+        </div>
+        <div class="pager">
+          <button id="prev-page" class="ghost-button" type="button">上一页</button>
+          <span id="page-meta" class="muted">-</span>
+          <button id="next-page" class="ghost-button" type="button">下一页</button>
+        </div>
+      </div>
+      <div id="results" class="cards"></div>
+      <div id="empty-state" class="empty-state" hidden>当前筛选条件下没有结果。</div>
+    </section>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

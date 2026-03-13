@@ -1,0 +1,24 @@
+services:
+  offerseeker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: offerseeker
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      TZ: Asia/Shanghai
+      APP_TIMEZONE: Asia/Shanghai
+      ENABLE_SCHEDULER: "1"
+      AUTO_REFRESH_ON_START: "0"
+      SCHEDULE_HOUR: "9"
+      SCHEDULE_MINUTE: "0"
+      SEARCH_RESULTS_LIMIT: "5"
+      BING_MAX_PAGES: "2"
+      PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/chromium
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output

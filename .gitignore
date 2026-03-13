@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.playwright_profile/
+
+data/history.json
+output/
+!output/.gitkeep
+
+service_account.json
